@@ -1,0 +1,150 @@
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Open+Sans:wght@400;600&display=swap');
+
+:root {
+  --primary-dark: #0056b3;
+  --section-divider: rgba(0,0,0,0.06);
+  --label-muted: #6c757d;
+  --input-placeholder: #adb5bd;
+  --title-dark: #222;
+}
+
+.add-book-container {
+  background: #fff;
+  border-radius: 1rem;
+  box-shadow: 0 4px 24px rgba(0,0,0,0.10);
+  max-width: 900px;
+  margin: 2.5rem auto;
+  font-family: 'Open Sans', Arial, 'Segoe UI', sans-serif;
+  padding: 2.5rem 2rem;
+}
+
+.page-title {
+  color: var(--title-dark);
+  font-family: 'Roboto', Arial, 'Segoe UI', sans-serif;
+  font-size: 2.1rem;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+}
+
+.page-subtitle {
+  color: var(--label-muted);
+  font-family: 'Open Sans', Arial, 'Segoe UI', sans-serif;
+  font-size: 1.15rem;
+  font-weight: 400;
+}
+
+.section-title {
+  color: var(--primary-dark);
+  font-family: 'Roboto', Arial, 'Segoe UI', sans-serif;
+  font-weight: 700;
+  font-size: 1.35rem;
+  background: transparent;
+  margin-bottom: 0.5rem;
+}
+
+hr {
+  border-top: 1.5px solid var(--section-divider) !important;
+  opacity: 1;
+}
+
+.form-label {
+  color: var(--label-muted);
+  font-family: 'Open Sans', Arial, 'Segoe UI', sans-serif;
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+.form-control,
+.form-select {
+  border-radius: 0.5rem;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+  border: 1px solid #ced4da;
+  font-size: 1.05rem;
+  font-family: 'Open Sans', Arial, 'Segoe UI', sans-serif;
+  color: #222;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.form-control::placeholder,
+.form-select::placeholder {
+  color: var(--input-placeholder) !important;
+  opacity: 1;
+  font-size: 0.97rem;
+  font-family: 'Open Sans', Arial, 'Segoe UI', sans-serif;
+}
+
+.form-control:focus,
+.form-select:focus {
+  border-color: var(--primary-dark);
+  box-shadow: 0 0 0 0.2rem rgba(0,86,179,0.10);
+  outline: none;
+}
+
+.input-group-text {
+  background: #f8f9fa;
+  color: #495057;
+  border-radius: 0.5rem 0 0 0.5rem;
+  font-family: 'Open Sans', Arial, 'Segoe UI', sans-serif;
+}
+
+.form-section {
+  margin-bottom: 2.2rem;
+  padding-bottom: 1.7rem;
+}
+
+.form-actions {
+  margin-top: 2.2rem;
+}
+
+.btn-success, .btn-secondary {
+  border-radius: 50rem !important;
+  font-size: 1.08rem;
+  font-family: 'Roboto', Arial, 'Segoe UI', sans-serif;
+  font-weight: 700;
+  color: #fff;
+}
+
+.btn-success {
+  background: #198754;
+  border-color: #198754;
+}
+
+.btn-success:focus, .btn-success:active {
+  background: #157347;
+  border-color: #146c43;
+  box-shadow: 0 0 0 0.2rem rgba(25,135,84,0.15);
+}
+
+.btn-secondary {
+  background: #6c757d;
+  border-color: #6c757d;
+}
+
+.btn-secondary:focus, .btn-secondary:active {
+  background: #565e64;
+  border-color: #51585e;
+  box-shadow: 0 0 0 0.2rem rgba(108,117,125,0.15);
+}
+
+@media (max-width: 767.98px) {
+  .add-book-container {
+    padding: 1rem;
+    border-radius: 0.5rem;
+    box-shadow: 0 1px 6px rgba(0,0,0,0.08);
+  }
+  .form-section {
+    padding-bottom: 1rem;
+    margin-bottom: 1.2rem;
+  }
+  .form-actions {
+    flex-direction: column !important;
+    gap: 0.75rem !important;
+  }
+}
+
+/* Acessibilidade: foco visível */
+.form-control:focus, .form-select:focus, .btn:focus {
+  outline: 2px solid var(--primary-dark);
+  outline-offset: 2px;
+}

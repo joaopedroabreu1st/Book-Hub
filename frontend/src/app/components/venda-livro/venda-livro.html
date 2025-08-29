@@ -1,0 +1,32 @@
+<div class="container mt-5">
+  <div class="row justify-content-center">
+    <div class="col-md-8 col-lg-6">
+      <div class="card shadow-sm">
+        <div class="card-body">
+          <h2 class="card-title mb-4 text-center">Registrar Venda de Livro</h2>
+          <form [formGroup]="vendaForm" (ngSubmit)="registrarVenda()">
+            <div class="mb-3">
+              <label for="livro" class="form-label">Livro:</label>
+              <select id="livro" class="form-select" formControlName="livro" required>
+                <option [ngValue]="null" disabled>Selecione um livro</option>
+                <option *ngFor="let livro of livros" [ngValue]="livro">{{ livro.titulo }} (Estoque: {{ livro.estoque }})</option>
+              </select>
+            </div>
+            <div class="mb-3">
+              <label for="quantidade" class="form-label">Quantidade:</label>
+              <input id="quantidade" type="number" class="form-control" formControlName="quantidade" min="1" required>
+            </div>
+            <div class="mb-3">
+              <label class="form-label fw-bold">Valor total:</label>
+              <div class="fs-4 text-primary fw-semibold">R$ {{ valorTotal.toFixed(2) }}</div>
+            </div>
+            <button type="submit" class="btn btn-primary w-100" [disabled]="vendaForm.invalid">Registrar Venda</button>
+          </form>
+          <div *ngIf="mensagem" class="alert alert-success mt-4 text-center p-2" style="font-size: 1.1rem; max-width: 80%; margin: 24px auto 0 auto;">
+            {{ mensagem }}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
