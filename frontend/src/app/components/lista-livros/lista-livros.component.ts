@@ -1,10 +1,14 @@
-import { LivrosService } from '../../services/livros';
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { RouterModule } from '@angular/router';
+import { RouterModule, Router } from '@angular/router';
 import { FormsModule } from '@angular/forms';
+import { LivrosService } from '../../services/livros';
+import { AuthService } from '../../services/auth.service';
 
-// Tipo do livro
+/**
+ * Interface para um objeto Livro.
+ * TODO: Mover para um arquivo de interfaces compartilhado.
+ */
 interface Livro {
   id?: number;
   titulo: string;
@@ -14,36 +18,43 @@ interface Livro {
   ano?: number;
   genero?: string;
   descricao?: string;
-  // Adicione outros campos conforme necessário
 }
 
+/**
+ * Componente para listar e gerenciar livros.
+ */
 @Component({
   selector: 'app-lista-livros',
-  templateUrl: './lista-livros.component.html',
   standalone: true,
-  imports: [CommonModule, RouterModule, FormsModule]
+  imports: [CommonModule, RouterModule, FormsModule],
+  templateUrl: './lista-livros.component.html',
+  styleUrl: './lista-livros.component.css'
 })
 export class ListaLivrosComponent implements OnInit {
+  // Serviços injetados
+  private livrosService = inject(LivrosService);
+  public authService = inject(AuthService);
+  private router = inject(Router);
+
   livros: Livro[] = []; // Lista de livros
   carregando: boolean = true;
   filtroPesquisa: string = '';
   livroSelecionado: Livro | null = null;
-  mostrarModalDetalhes: boolean = false;
-  mostrarModalVisualizacao: boolean = false;
 
-  // --- VENDA INLINE ---
+  // --- VENDA EM LINHA ---
   vendaLivroId: number | null = null;
   quantidadeVenda: number = 1;
   mensagemVenda: string = '';
   tipoMensagemVenda: 'success' | 'danger' | '' = '';
   processandoVenda: boolean = false;
 
-  constructor(private livrosService: LivrosService) { }
-
   ngOnInit(): void {
     this.carregarLivros();
   }
 
+  /**
+ * Carrega todos os livros do serviço.
+ */
   carregarLivros(): void {
     this.carregando = true;
     this.livrosService.getLivros().subscribe({
@@ -51,13 +62,19 @@ export class ListaLivrosComponent implements OnInit {
         this.livros = data;
         this.carregando = false;
       },
-      error: (err: any) => {
-        this.livros = []; // Garante que a lista fique vazia em caso de erro
+      error: (error: any) => {
+        console.error('Erro ao carregar livros:', error);
+        this.livros = []; // Garante que a lista esteja vazia em caso de erro
         this.carregando = false;
+        alert('Erro ao carregar livros. Tente novamente mais tarde.');
       }
     });
   }
 
+  /**
+ * Exclui um livro pelo seu ID.
+ * @param id O ID do livro a ser excluído.
+ */
   excluirLivro(id: number | undefined): void {
     if (!id) {
       alert('ID do livro não encontrado');
@@ -67,54 +84,62 @@ export class ListaLivrosComponent implements OnInit {
     if (confirm('Tem certeza que deseja excluir este livro?')) {
       this.livrosService.excluirLivro(id).subscribe({
         next: () => {
-          this.carregarLivros(); // Recarrega a lista após excluir
+          this.carregarLivros(); // Recarrega a lista após a exclusão
+          alert('Livro excluído com sucesso!');
         },
-        error: (err: any) => {
-          alert('Erro ao excluir livro');
+        error: (error: any) => {
+          console.error('Erro ao excluir livro:', error);
+          alert('Erro ao excluir livro. Tente novamente.');
         }
       });
     }
   }
 
+  /**
+ * Navega para a página de edição de um livro específico.
+ * @param livro O livro a ser editado.
+ */
   editarLivro(livro: Livro): void {
-    // Só mostra no console por enquanto
-    alert(`Editando livro: ${livro.titulo}\nImplemente a funcionalidade de edição aqui.`);
+    this.router.navigate(['/editar', livro.id]);
   }
 
-  // Método opcional para recarregar a lista
+  /**
+ * Recarrega a lista de livros.
+ */
   recarregarLivros(): void {
     this.carregarLivros();
   }
 
-  // Método para trackBy do ngFor (melhora performance)
+  /**
+ * Função TrackBy para ngFor para melhorar o desempenho.
+ * @param index O índice do item.
+ * @param livro O objeto livro.
+ * @returns O ID do livro.
+ */
   trackByLivro(index: number, livro: Livro): number | undefined {
     return livro.id;
   }
 
-  // Método para visualizar livro em modal separado
-  visualizarLivro(livro: Livro): void {
-    this.livroSelecionado = livro;
-    this.mostrarModalVisualizacao = true;
-  }
-
-  // Método para fechar modal de visualização
-  fecharModalVisualizacao(): void {
-    this.livroSelecionado = null;
-    this.mostrarModalVisualizacao = false;
-  }
-
-  // Método para limpar pesquisa
+  /**
+ * Limpa o filtro de pesquisa.
+ */
   limparPesquisa(): void {
     this.filtroPesquisa = '';
   }
 
-  // Método para contar autores únicos
+  /**
+ * Calcula o número de autores únicos.
+ * @returns A contagem de autores únicos.
+ */
   getAutoresUnicos(): number {
     const autores = this.livros.map(livro => livro.autor);
     return new Set(autores).size;
   }
 
-  // Método para contar gêneros únicos
+  /**
+ * Calcula o número de gêneros únicos.
+ * @returns A contagem de gêneros únicos.
+ */
   getGenerosUnicos(): number {
     const generos = this.livros
       .map(livro => livro.genero)
@@ -122,11 +147,18 @@ export class ListaLivrosComponent implements OnInit {
     return new Set(generos).size;
   }
 
-  // Método para somar o estoque total dos livros
+  /**
+ * Calcula o estoque total de todos os livros.
+ * @returns A contagem total do estoque.
+ */
   getEstoqueTotal(): number {
     return this.livros.reduce((acc, l) => acc + (l.estoque || 0), 0);
   }
 
+  /**
+ * Filtra a lista de livros com base no termo de pesquisa.
+ * @returns A lista filtrada de livros.
+ */
   get livrosFiltrados(): Livro[] {
     if (!this.filtroPesquisa.trim()) return this.livros;
     const termo = this.filtroPesquisa.trim().toLowerCase();
@@ -137,23 +169,10 @@ export class ListaLivrosComponent implements OnInit {
     );
   }
 
-  abrirModalDetalhes(livro: Livro): void {
-    this.livroSelecionado = livro;
-    this.mostrarModalDetalhes = true;
-  }
-
-  abrirModalDetalhesDoVisualizacao(): void {
-    if (this.livroSelecionado) {
-      this.mostrarModalVisualizacao = false;
-      this.mostrarModalDetalhes = true;
-    }
-  }
-
-  fecharModalDetalhes(): void {
-    this.livroSelecionado = null;
-    this.mostrarModalDetalhes = false;
-  }
-
+  /**
+ * Abre o formulário de venda em linha para um livro específico.
+ * @param livro O livro para o qual abrir o formulário de venda.
+ */
   abrirVenda(livro: Livro) {
     this.vendaLivroId = livro.id ?? null;
     this.quantidadeVenda = 1;
@@ -161,20 +180,27 @@ export class ListaLivrosComponent implements OnInit {
     this.tipoMensagemVenda = '';
   }
 
+  /**
+ * Cancela o formulário de venda em linha.
+ */
   cancelarVenda() {
     this.vendaLivroId = null;
     this.mensagemVenda = '';
     this.tipoMensagemVenda = '';
   }
 
+  /**
+ * Confirma e registra uma venda para um livro.
+ * @param livro O livro que está sendo vendido.
+ */
   confirmarVenda(livro: Livro) {
     if (!this.quantidadeVenda || this.quantidadeVenda < 1) {
-      this.mensagemVenda = 'Informe uma quantidade válida.';
+      this.mensagemVenda = 'Digite uma quantidade válida.';
       this.tipoMensagemVenda = 'danger';
       return;
     }
     if (this.quantidadeVenda > (livro.estoque || 0)) {
-      this.mensagemVenda = 'Quantidade maior que o estoque disponível.';
+      this.mensagemVenda = 'A quantidade excede o estoque disponível.';
       this.tipoMensagemVenda = 'danger';
       return;
     }
@@ -199,11 +225,13 @@ export class ListaLivrosComponent implements OnInit {
           this.cancelarVenda();
         }, 2000);
       },
-      error: (err) => {
-        this.mensagemVenda = err?.error?.error || 'Erro ao registrar venda.';
+      error: (error) => {
+        console.error('Erro ao registrar venda:', error);
+        this.mensagemVenda = error?.error?.error || 'Erro ao registrar venda.';
         this.tipoMensagemVenda = 'danger';
         this.processandoVenda = false;
       }
     });
   }
-} 
+}
+ 

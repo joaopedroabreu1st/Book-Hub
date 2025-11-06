@@ -1,0 +1,73 @@
+<!-- Contêiner principal para o formulário de login -->
+<div class="login-page-container">
+  <div class="test-credentials">
+    <h3>Credenciais de Teste</h3>
+    <div class="test-credentials">
+      <h3>Credenciais de Teste</h3>
+      <ul>
+        <li><strong>Administrador:</strong>
+          <ul>
+            <li><strong>Email:</strong> admin&#64;livraria.com</li>
+            <li><strong>Senha:</strong> admin123</li>
+          </ul>
+        </li>
+        <li><strong>Visualizador:</strong>
+          <ul>
+            <li><strong>Email:</strong> viewer&#64;livraria.com</li>
+            <li><strong>Senha:</strong> viewer123</li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+  </div>
+  <div class="login-container">
+    <h2>Login</h2>
+    <form #loginForm="ngForm" (ngSubmit)="login(loginForm)">
+      <!-- Campo de entrada de e-mail -->
+      <div class="form-group">
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" required [(ngModel)]="email">
+      </div>
+      <!-- Campo de entrada de senha -->
+      <div class="form-group">
+        <label for="password">Password</label>
+        <input type="password" id="password" name="password" required [(ngModel)]="password">
+      </div>
+      <!-- Botão de envio -->
+      <button type="submit" [disabled]="!loginForm.valid">Login</button>
+    </form>
+  </div>
+
+  <div class="register-container">
+    <h2>Criar Novo Usuário</h2>
+    <form #registerForm="ngForm" (ngSubmit)="register(registerForm)">
+      <!-- Campo de entrada de e-mail -->
+      <div class="form-group">
+        <label for="new-email">Email</label>
+        <input type="email" id="new-email" name="new-email" required [(ngModel)]="newEmail">
+      </div>
+      <!-- Campo de entrada de senha -->
+      <div class="form-group">
+        <label for="new-password">Password</label>
+        <input type="password" id="new-password" name="new-password" required [(ngModel)]="newPassword">
+      </div>
+      <!-- Seleção de Perfil -->
+      <div class="form-group role-selection">
+        <label>Tipo de Perfil</label>
+        <div class="role-options">
+          <div class="role-option">
+            <input type="radio" id="role-admin" name="new-user-role" value="admin" class="role-radio" [(ngModel)]="selectedRole" required>
+            <label for="role-admin">Administrador</label>
+          </div>
+          <div class="role-option">
+            <input type="radio" id="role-viewer" name="new-user-role" value="viewer" class="role-radio" [(ngModel)]="selectedRole" required>
+            <label for="role-viewer">Visualizador</label>
+          </div>
+        </div>
+      </div>
+
+      <!-- Botão de envio -->
+      <button type="submit" [disabled]="!registerForm.valid">Registrar</button>
+    </form>
+  </div>
+</div>

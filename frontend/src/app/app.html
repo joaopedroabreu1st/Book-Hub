@@ -1,6 +1,7 @@
-<nav class="navbar navbar-expand-lg navbar-dark w-100" style="background-color: #22304a;">
+<!-- Barra de navegação principal -->
+<nav class="navbar navbar-expand-lg navbar-dark w-100">
   <div class="container-fluid">
-    <a class="navbar-brand fw-bold" style="font-size:2rem; letter-spacing:1px;" routerLink="/">
+    <a class="navbar-brand fw-bold" routerLink="/">
       📚 BookHub
     </a>
     
@@ -10,19 +11,34 @@
     
     <div class="collapse navbar-collapse" id="navbarNav">
       <ul class="navbar-nav ms-auto gap-2">
+        <!-- Link de Entrada (visível quando não logado) -->
+        <li class="nav-item" *ngIf="!isLoggedIn()">
+          <a class="nav-link nav-link-custom px-3 py-2 fw-bold" routerLink="/login" routerLinkActive="active">
+            <span style="font-size:1.2em;">🔑</span> Entrar
+          </a>
+        </li>
+        <!-- Link da Biblioteca (sempre visível) -->
         <li class="nav-item">
-          <a class="nav-link nav-link-custom px-3 py-2 fw-bold" style="font-size:1.13rem;" routerLink="/livros" routerLinkActive="active">
+          <a class="nav-link nav-link-custom px-3 py-2 fw-bold" routerLink="/livros" routerLinkActive="active">
             <span style="font-size:1.2em;">📚</span> Biblioteca
           </a>
         </li>
-        <li class="nav-item">
-          <a class="nav-link nav-link-custom px-3 py-2 fw-bold" style="font-size:1.13rem;" routerLink="/cadastrar" routerLinkActive="active">
+        <!-- Link Adicionar Livro (visível apenas para a função 'gerente') -->
+        <li class="nav-item" *ngIf="isGerente()">
+          <a class="nav-link nav-link-custom px-3 py-2 fw-bold" routerLink="/cadastrar" routerLinkActive="active">
             <span style="font-size:1.2em;">➕</span> Adicionar Livro
           </a>
         </li>
-        <li class="nav-item">
-          <a class="nav-link nav-link-custom px-3 py-2 fw-bold" style="font-size:1.13rem;" routerLink="/venda" routerLinkActive="active">
+        <!-- Link Venda de Livro (visível apenas para a função 'gerente') -->
+        <li class="nav-item" *ngIf="isGerente()">
+          <a class="nav-link nav-link-custom px-3 py-2 fw-bold" routerLink="/venda" routerLinkActive="active">
             <span style="font-size:1.2em;">💰</span> Venda de Livro
+          </a>
+        </li>
+        <!-- Link de Saída (visível quando logado) -->
+        <li class="nav-item" *ngIf="isLoggedIn()">
+          <a class="nav-link nav-link-custom px-3 py-2 fw-bold" (click)="logout()">
+            <span style="font-size:1.2em;">🚪</span> Sair
           </a>
         </li>
       </ul>
@@ -30,33 +46,12 @@
   </div>
 </nav>
 
+<!-- Área de conteúdo principal para o router outlet -->
 <main class="main-content">
   <router-outlet></router-outlet>
 </main>
 
+<!-- Seção do rodapé -->
 <footer class="text-center text-muted small py-2">
   Desenvolvido por João Pedro | v1.0.0 | Angular + Node.js
 </footer>
-
-<style>
-  .nav-link-custom {
-    transition: background 0.18s, color 0.18s;
-    border-radius: 0.5rem;
-    color: #f8f9fa !important;
-    font-weight: 700;
-    letter-spacing: 0.5px;
-    margin-right: 0.2rem;
-  }
-  .nav-link-custom.active, .nav-link-custom:focus {
-    background: #2563eb !important;
-    color: #fff !important;
-  }
-  .nav-link-custom:hover {
-    background: #3b82f6 !important;
-    color: #fff !important;
-    text-decoration: none;
-  }
-  .navbar-nav .nav-item:not(:last-child) {
-    margin-right: 0.5rem;
-  }
-</style>

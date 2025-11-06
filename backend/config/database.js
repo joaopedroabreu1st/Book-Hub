@@ -1,6 +1,7 @@
 require('dotenv').config();
 const mysql = require('mysql2');
 
+// Configuração da conexão com o banco de dados
 const connection = mysql.createConnection({
   host: 'localhost',
   user: 'root',
@@ -8,13 +9,14 @@ const connection = mysql.createConnection({
   database: 'livraria'
 });
 
+// Conecta ao banco de dados
 connection.connect((err) => {
   if (err) {
-    console.error('Erro ao conectar ao MySQL:', err);
-    console.error('Verifique se o MySQL está rodando e as credenciais estão corretas');
+    console.error('Error connecting to MySQL:', err);
+    console.error('Check if MySQL is running and credentials are correct');
     return;
   }
-  console.log('Conectado ao banco MySQL com sucesso!');
+  console.log('Conectado ao banco de dados MySQL com sucesso!');
 });
 
-module.exports = connection; 
+module.exports = connection;

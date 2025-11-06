@@ -1,0 +1,65 @@
+/* Specific styles for the book sale component */
+.card {
+  border-radius: 0.75rem;
+  border: none;
+  box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.05);
+}
+
+.card-title {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: #343a40;
+}
+
+.form-label {
+  font-weight: 600;
+  color: #495057;
+}
+
+.form-control, .form-select {
+  border-radius: 0.5rem;
+  border: 1px solid #ced4da;
+  padding: 0.75rem 1rem;
+  transition: all 0.2s ease-in-out;
+}
+
+.form-control:focus, .form-select:focus {
+  border-color: #007bff;
+  box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
+}
+
+.btn-primary {
+  background-color: #007bff;
+  border-color: #007bff;
+  padding: 0.75rem 1.5rem;
+  font-weight: 600;
+  border-radius: 0.5rem;
+  transition: background-color 0.2s, border-color 0.2s;
+}
+
+.btn-primary:hover {
+  background-color: #0056b3;
+  border-color: #0056b3;
+}
+
+.sale-message {
+  font-size: 1.1rem;
+  max-width: 80%;
+  margin: 24px auto 0 auto;
+}
+
+/* Responsiveness */
+@media (max-width: 768px) {
+  .card {
+    margin: 1rem;
+  }
+
+  .card-title {
+    font-size: 1.5rem;
+  }
+
+  .btn-primary {
+    padding: 0.6rem 1.2rem;
+    font-size: 0.9rem;
+  }
+}

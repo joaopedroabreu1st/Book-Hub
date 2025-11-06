@@ -1,23 +1,50 @@
-/* ===== BOOKHUB - ESTILOS ESPECÍFICOS DO APP ===== */
+/* ===== BOOKHUB - APP SPECIFIC STYLES ===== */
 
-/* Ajustes gerais do app */
+/* General app adjustments */
 
-/* Container principal com gradiente sutil */
+/* Main container with subtle gradient */
 .main-content {
   background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
   min-height: calc(100vh - 140px);
 }
 
-/* Melhorias na navegação */
+/* Navigation improvements */
 .navbar {
   position: sticky;
   top: 0;
   z-index: 1000;
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
+  background-color: #22304a;
 }
 
-/* Animação de entrada para o conteúdo */
+.navbar-brand {
+  font-size:2rem;
+  letter-spacing:1px;
+}
+
+.nav-link-custom {
+  transition: background 0.18s, color 0.18s;
+  border-radius: 0.5rem;
+  color: #f8f9fa !important;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  margin-right: 0.2rem;
+}
+.nav-link-custom.active, .nav-link-custom:focus {
+  background: #2563eb !important;
+  color: #fff !important;
+}
+.nav-link-custom:hover {
+  background: #3b82f6 !important;
+  color: #fff !important;
+  text-decoration: none;
+}
+.navbar-nav .nav-item:not(:last-child) {
+  margin-right: 0.5rem;
+}
+
+/* Entry animation for content */
 .library-container,
 .add-book-container {
   animation: slideInUp 0.6s ease-out;
@@ -34,7 +61,7 @@
   }
 }
 
-/* Melhorias nos cards de livros */
+/* Book card improvements */
 .book-card {
   position: relative;
   overflow: hidden;
@@ -56,14 +83,14 @@
   transform: scaleX(1);
 }
 
-/* Melhorias nos formulários */
+/* Form improvements */
 .form-control:focus,
 .form-select:focus {
   transform: translateY(-1px);
   box-shadow: 0 4px 12px rgba(52, 152, 219, 0.15);
 }
 
-/* Melhorias nos botões */
+/* Button improvements */
 .btn {
   position: relative;
   overflow: hidden;
@@ -87,7 +114,7 @@
   height: 300px;
 }
 
-/* Melhorias nas estatísticas */
+/* Statistics improvements */
 .stat-card {
   position: relative;
   overflow: hidden;
@@ -109,7 +136,7 @@
   transform: rotate(45deg) translate(50%, 50%);
 }
 
-/* Melhorias no loading */
+/* Loading improvements */
 .loading-spinner {
   position: relative;
 }
@@ -131,7 +158,7 @@
   animation: spin 1.5s linear infinite;
 }
 
-/* Melhorias no footer */
+/* Footer improvements */
 footer, .footer {
   background: #f8f9fa !important;
   color: #343a40;
@@ -148,7 +175,7 @@ footer::before, .footer::before {
   display: none !important;
 }
 
-/* Melhorias na responsividade */
+/* Responsiveness improvements */
 @media (max-width: 768px) {
   .library-container,
   .add-book-container {
@@ -166,7 +193,7 @@ footer::before, .footer::before {
   }
 }
 
-/* Melhorias na acessibilidade */
+/* Accessibility improvements */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -177,7 +204,7 @@ footer::before, .footer::before {
   }
 }
 
-/* Melhorias no foco para navegação por teclado */
+/* Focus improvements for keyboard navigation */
 .btn:focus,
 .form-control:focus,
 .form-select:focus,
@@ -186,7 +213,7 @@ footer::before, .footer::before {
   outline-offset: 2px;
 }
 
-/* Melhorias no contraste para acessibilidade */
+/* Contrast improvements for accessibility */
 @media (prefers-contrast: high) {
   :root {
     --primary-color: #000000;
@@ -196,7 +223,7 @@ footer::before, .footer::before {
   }
 }
 
-/* Melhorias para impressão */
+/* Print improvements */
 @media print {
   .navbar,
   .footer,

@@ -1,57 +1,87 @@
+<!-- Formulário de detalhes do livro -->
 <div class="container mt-4">
-  <h2 class="mb-4">Editar Livro</h2>
-  <div *ngIf="erros.length > 0" class="alert alert-danger" role="alert" aria-live="assertive">
-    <ul class="mb-0">
-      <li *ngFor="let erro of erros">{{ erro }}</li>
-    </ul>
+  <h2 class="mb-4 text-center">Editar Livro</h2>
+
+  <!-- Indicador de carregamento -->
+  <div *ngIf="carregando" class="alert alert-info mt-3 text-center" role="alert">
+    Carregando dados do livro...
   </div>
-  <form *ngIf="!carregando" (ngSubmit)="salvarLivro()" novalidate>
+
+  <!-- Formulário de edição (visível quando não está carregando) -->
+  <form *ngIf="!carregando" [formGroup]="editForm" (ngSubmit)="salvarLivro()" novalidate>
     <div class="row">
+      <!-- Campo de entrada do título -->
       <div class="col-md-6 mb-3">
         <label for="titulo" class="form-label">Título *</label>
-        <input type="text" class="form-control" id="titulo" name="titulo" [(ngModel)]="livro.titulo" required placeholder="Digite o título do livro" aria-label="Título do livro">
+        <input type="text" class="form-control" id="titulo" formControlName="titulo" placeholder="Digite o título do livro" aria-label="Título do livro">
+        <div *ngIf="editForm.get('titulo')?.invalid && (editForm.get('titulo')?.dirty || editForm.get('titulo')?.touched)" class="text-danger">
+          <div *ngIf="editForm.get('titulo')?.errors?.['required']">O título é obrigatório.</div>
+        </div>
       </div>
+      <!-- Campo de entrada do autor -->
       <div class="col-md-6 mb-3">
         <label for="autor" class="form-label">Autor *</label>
-        <input type="text" class="form-control" id="autor" name="autor" [(ngModel)]="livro.autor" required placeholder="Digite o nome do autor" aria-label="Autor do livro">
+        <input type="text" class="form-control" id="autor" formControlName="autor" placeholder="Digite o nome do autor" aria-label="Autor do livro">
+        <div *ngIf="editForm.get('autor')?.invalid && (editForm.get('autor')?.dirty || editForm.get('autor')?.touched)" class="text-danger">
+          <div *ngIf="editForm.get('autor')?.errors?.['required']">O autor é obrigatório.</div>
+        </div>
       </div>
+      <!-- Campo de entrada do preço -->
       <div class="col-md-4 mb-3">
         <label for="preco" class="form-label">Preço *</label>
         <div class="input-group">
           <span class="input-group-text">R$</span>
-          <input type="number" class="form-control" id="preco" name="preco" [(ngModel)]="livro.preco" required min="0" step="0.01" placeholder="0.00" aria-label="Preço do livro">
+          <input type="number" class="form-control" id="preco" formControlName="preco" min="0" step="0.01" placeholder="0.00" aria-label="Preço do livro">
+        </div>
+        <div *ngIf="editForm.get('preco')?.invalid && (editForm.get('preco')?.dirty || editForm.get('preco')?.touched)" class="text-danger">
+          <div *ngIf="editForm.get('preco')?.errors?.['required']">O preço é obrigatório.</div>
+          <div *ngIf="editForm.get('preco')?.errors?.['min']">O preço deve ser maior ou igual a 0.</div>
         </div>
       </div>
+      <!-- Campo de entrada do estoque -->
       <div class="col-md-4 mb-3">
         <label for="estoque" class="form-label">Estoque *</label>
-        <input type="number" class="form-control" id="estoque" name="estoque" [(ngModel)]="livro.estoque" required min="0" placeholder="0" aria-label="Estoque do livro">
+        <input type="number" class="form-control" id="estoque" formControlName="estoque" min="0" placeholder="0" aria-label="Estoque do livro">
+        <div *ngIf="editForm.get('estoque')?.invalid && (editForm.get('estoque')?.dirty || editForm.get('estoque')?.touched)" class="text-danger">
+          <div *ngIf="editForm.get('estoque')?.errors?.['required']">O estoque é obrigatório.</div>
+          <div *ngIf="editForm.get('estoque')?.errors?.['min']">O estoque não pode ser negativo.</div>
+        </div>
       </div>
+      <!-- Campo de entrada do ano de publicação -->
       <div class="col-md-4 mb-3">
         <label for="ano" class="form-label">Ano de Publicação</label>
-        <input type="number" class="form-control" id="ano" name="ano" [(ngModel)]="livro.ano" min="1900" [max]="anoMaximo" [placeholder]="anoMaximo" aria-label="Ano de publicação do livro">
+        <input type="number" class="form-control" id="ano" formControlName="ano" min="1000" [max]="anoMaximo" [placeholder]="anoMaximo" aria-label="Ano de publicação">
+        <div *ngIf="editForm.get('ano')?.invalid && (editForm.get('ano')?.dirty || editForm.get('ano')?.touched)" class="text-danger">
+          <div *ngIf="editForm.get('ano')?.errors?.['required']">O ano de publicação é obrigatório.</div>
+          <div *ngIf="editForm.get('ano')?.errors?.['min']">O ano deve ser pelo menos 1000.</div>
+          <div *ngIf="editForm.get('ano')?.errors?.['max']">O ano não pode ser maior que {{ anoMaximo }}.</div>
+        </div>
       </div>
+      <!-- Seleção de gênero -->
       <div class="col-md-6 mb-3">
         <label for="genero" class="form-label">Gênero</label>
-        <select class="form-select" id="genero" name="genero" [(ngModel)]="livro.genero" aria-label="Gênero do livro">
+        <select class="form-select" id="genero" formControlName="genero" aria-label="Gênero do livro">
           <option value="">Selecione um gênero</option>
           <option *ngFor="let genero of generos" [value]="genero">{{ genero }}</option>
         </select>
+        <div *ngIf="editForm.get('genero')?.invalid && (editForm.get('genero')?.dirty || editForm.get('genero')?.touched)" class="text-danger">
+          <div *ngIf="editForm.get('genero')?.errors?.['required']">O gênero é obrigatório.</div>
+        </div>
       </div>
+      <!-- Área de texto da descrição -->
       <div class="col-12 mb-3">
         <label for="descricao" class="form-label">Sinopse ou Descrição</label>
-        <textarea class="form-control" id="descricao" name="descricao" [(ngModel)]="livro.descricao" rows="4" placeholder="Digite uma breve descrição ou sinopse do livro..." aria-label="Sinopse ou descrição do livro"></textarea>
+        <textarea class="form-control" id="descricao" formControlName="descricao" rows="4" placeholder="Digite uma breve descrição ou sinopse do livro..." aria-label="Sinopse ou descrição do livro"></textarea>
       </div>
     </div>
+    <!-- Botão de envio -->
     <div class="d-flex justify-content-end gap-2 mt-4">
       <button type="button" class="btn btn-secondary" (click)="cancelar()">Cancelar</button>
-      <button type="submit" class="btn btn-primary" [disabled]="salvando">
+      <button type="submit" class="btn btn-primary" [disabled]="salvando || editForm.invalid">
         <span *ngIf="salvando" class="spinner-border spinner-border-sm me-2" role="status"></span>
         <i *ngIf="!salvando" class="fas fa-save me-2"></i>
         {{ salvando ? 'Salvando...' : 'Salvar Alterações' }}
       </button>
     </div>
   </form>
-  <div *ngIf="carregando" class="alert alert-info mt-3" role="alert">
-    Carregando dados do livro...
-  </div>
 </div>

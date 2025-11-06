@@ -1,3 +1,4 @@
+<!-- Contêiner principal para o formulário de venda -->
 <div class="container mt-5">
   <div class="row justify-content-center">
     <div class="col-md-8 col-lg-6">
@@ -5,24 +6,36 @@
         <div class="card-body">
           <h2 class="card-title mb-4 text-center">Registrar Venda de Livro</h2>
           <form [formGroup]="vendaForm" (ngSubmit)="registrarVenda()">
+            <!-- Dropdown de seleção de livro -->
             <div class="mb-3">
               <label for="livro" class="form-label">Livro:</label>
               <select id="livro" class="form-select" formControlName="livro" required>
                 <option [ngValue]="null" disabled>Selecione um livro</option>
                 <option *ngFor="let livro of livros" [ngValue]="livro">{{ livro.titulo }} (Estoque: {{ livro.estoque }})</option>
               </select>
+              <div *ngIf="vendaForm.get('livro')?.invalid && (vendaForm.get('livro')?.dirty || vendaForm.get('livro')?.touched)" class="text-danger">
+                <div *ngIf="vendaForm.get('livro')?.errors?.['required']">A seleção do livro é obrigatória.</div>
+              </div>
             </div>
+            <!-- Campo de entrada de quantidade -->
             <div class="mb-3">
               <label for="quantidade" class="form-label">Quantidade:</label>
               <input id="quantidade" type="number" class="form-control" formControlName="quantidade" min="1" required>
+              <div *ngIf="vendaForm.get('quantidade')?.invalid && (vendaForm.get('quantidade')?.dirty || vendaForm.get('quantidade')?.touched)" class="text-danger">
+                <div *ngIf="vendaForm.get('quantidade')?.errors?.['required']">A quantidade é obrigatória.</div>
+                <div *ngIf="vendaForm.get('quantidade')?.errors?.['min']">A quantidade deve ser no mínimo 1.</div>
+              </div>
             </div>
+            <!-- Exibição do valor total -->
             <div class="mb-3">
               <label class="form-label fw-bold">Valor total:</label>
               <div class="fs-4 text-primary fw-semibold">R$ {{ valorTotal.toFixed(2) }}</div>
             </div>
+            <!-- Botão de envio -->
             <button type="submit" class="btn btn-primary w-100" [disabled]="vendaForm.invalid">Registrar Venda</button>
           </form>
-          <div *ngIf="mensagem" class="alert alert-success mt-4 text-center p-2" style="font-size: 1.1rem; max-width: 80%; margin: 24px auto 0 auto;">
+          <!-- Exibição da mensagem de venda -->
+          <div *ngIf="mensagem" class="alert mt-4 text-center p-2 sale-message" [ngClass]="{'alert-success': vendaConcluida, 'alert-danger': !vendaConcluida}">
             {{ mensagem }}
           </div>
         </div>

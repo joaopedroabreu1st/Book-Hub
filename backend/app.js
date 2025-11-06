@@ -2,11 +2,12 @@ const express = require('express');
 const cors = require('cors');
 const livrosRoutes = require('./routes/livros');
 const vendasRoutes = require('./routes/vendas');
+const authRoutes = require('./routes/auth');
 const path = require('path');
 
 const app = express();
 
-// Configuração do CORS para permitir requisições do frontend
+// Configura o CORS para permitir requisições do frontend
 app.use(cors({
   origin: ['http://localhost:4200', 'http://127.0.0.1:4200'],
   credentials: true,
@@ -14,32 +15,23 @@ app.use(cors({
   allowedHeaders: ['Content-Type', 'Authorization']
 }));
 
-// Middlewares
+// Aplica os middlewares
 app.use(express.json());
 
-// Servir arquivos estáticos do Angular
+// Serve arquivos estáticos do frontend Angular
 app.use(express.static(path.join(__dirname, '../frontend/dist/frontend')));
 
 // Rotas da API
 app.use('/api/livros', livrosRoutes);
 app.use('/api/vendas', vendasRoutes);
+app.use('/api/auth', authRoutes);
 
-// Endpoint de login para autenticação
-app.post('/login', (req, res) => {
-  const { user, senha } = req.body;
-  if (user === 'admin' && senha === '123') {
-    // Aqui você pode gerar um JWT real se quiser
-    return res.json({ token: 'token-fake-exemplo' });
-  }
-  res.status(401).json({ error: 'Credenciais inválidas' });
-});
-
-// Rota de teste (deixe antes da fallback)
+// Rota de teste (antes do fallback)
 app.get('/', (req, res) => {
-  res.json({ message: 'API de Livraria funcionando!' });
+  res.json({ message: 'Livraria API is running!' });
 });
 
-// Rota fallback para SPA Angular (deixe por último)
+// Rota de fallback para o SPA Angular (deve ser a última)
 app.use((req, res) => {
   res.sendFile(path.join(__dirname, '../frontend/dist/frontend/index.html'));
 });

@@ -1,10 +1,13 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';
-import { ActivatedRoute, Router } from '@angular/router';
+import { ActivatedRoute, Router, RouterModule } from '@angular/router';
 import { LivrosService } from '../../services/livros';
+import { FormBuilder, FormGroup, Validators, ReactiveFormsModule } from '@angular/forms';
 
-// Tipo do livro
+/**
+ * Interface para um objeto Livro.
+ * TODO: Mover para um arquivo de interfaces compartilhado.
+ */
 interface Livro {
   id?: number;
   titulo: string;
@@ -16,23 +19,24 @@ interface Livro {
   descricao?: string;
 }
 
+/**
+ * Componente para editar detalhes de livros.
+ */
 @Component({
   selector: 'app-editar-livro',
-  imports: [CommonModule, FormsModule],
+  standalone: true,
+  imports: [CommonModule, ReactiveFormsModule, RouterModule],
   templateUrl: './editar-livro.html',
   styleUrl: './editar-livro.css'
 })
 export class EditarLivro implements OnInit {
-  livro: Livro = {
-    titulo: '',
-    autor: '',
-    preco: 0,
-    estoque: 0,
-    ano: 0,
-    genero: '',
-    descricao: ''
-  };
-  
+  // Serviços injetados
+  private route = inject(ActivatedRoute);
+  private router = inject(Router);
+  private livrosService = inject(LivrosService);
+  private fb = inject(FormBuilder);
+
+  editForm: FormGroup;
   livroId: number = 0;
   carregando: boolean = true;
   salvando: boolean = false;
@@ -41,76 +45,74 @@ export class EditarLivro implements OnInit {
     'Ficção', 'Não-ficção', 'Romance', 'Mistério', 'Fantasia',
     'Ciência', 'História', 'Biografia', 'Tecnologia', 'Outro'
   ];
-  erros: string[] = [];
 
-  constructor(
-    private route: ActivatedRoute,
-    private router: Router,
-    private livrosService: LivrosService
-  ) {}
+  constructor() {
+    this.editForm = this.fb.group({
+      titulo: ['', Validators.required],
+      autor: ['', Validators.required],
+      preco: [null, [Validators.required, Validators.min(0)]],
+      estoque: [null, [Validators.required, Validators.min(0)]],
+      ano: [null, [Validators.required, Validators.min(1000), Validators.max(this.anoMaximo)]],
+      genero: ['', Validators.required],
+      descricao: ['']
+    });
+  }
 
   ngOnInit(): void {
-    // Buscar o ID do livro da URL
+    // Busca o ID do livro nos parâmetros da URL
     this.route.params.subscribe(params => {
-      this.livroId = +params['id']; // Converte para number
+      this.livroId = +params['id']; // Convert to number
       this.carregarLivro();
     });
   }
 
+  /**
+ * Carrega os dados do livro do serviço com base no livroId.
+ */
   carregarLivro(): void {
     this.carregando = true;
     this.livrosService.getLivroPorId(this.livroId).subscribe({
       next: (data: Livro) => {
-        this.livro = data;
+        this.editForm.patchValue(data);
         this.carregando = false;
       },
-      error: (err: any) => {
-        alert('Erro ao carregar dados do livro');
+      error: (error: any) => {
+        console.error('Erro ao carregar dados do livro:', error);
+        alert('Erro ao carregar dados do livro. Redirecionando para a lista de livros.');
         this.carregando = false;
         this.router.navigate(['/livros']);
       }
     });
   }
 
+  /**
+ * Salva os detalhes do livro atualizados.
+ */
   salvarLivro(): void {
-    this.erros = [];
-    if (!this.validarFormulario()) {
+    if (this.editForm.invalid) {
+      this.editForm.markAllAsTouched();
       return;
     }
     this.salvando = true;
-    this.livrosService.atualizarLivro(this.livroId, this.livro).subscribe({
+    this.livrosService.atualizarLivro(this.livroId, this.editForm.value).subscribe({
       next: () => {
         alert('Livro atualizado com sucesso!');
         this.salvando = false;
         this.router.navigate(['/livros']);
       },
-      error: (err: any) => {
-        this.erros.push('Erro ao atualizar livro');
+      error: (error: any) => {
+        console.error('Erro ao atualizar livro:', error);
+        alert('Erro ao atualizar livro. Verifique os dados e tente novamente.');
         this.salvando = false;
       }
     });
   }
 
+  /**
+ * Cancela o processo de edição e navega de volta para a lista de livros.
+ */
   cancelar(): void {
     this.router.navigate(['/livros']);
   }
-
-  private validarFormulario(): boolean {
-    if (!this.livro.titulo.trim()) {
-      this.erros.push('O título é obrigatório.');
-    }
-    if (!this.livro.autor.trim()) {
-      this.erros.push('O autor é obrigatório.');
-    }
-    if (this.livro.preco <= 0) {
-      this.erros.push('O preço deve ser maior que zero.');
-    }
-    if (this.livro.estoque < 0) {
-      this.erros.push('O estoque não pode ser negativo.');
-    }
-    if (this.livro.ano && (this.livro.ano < 1900 || this.livro.ano > this.anoMaximo)) {
-      this.erros.push(`O ano deve estar entre 1900 e ${this.anoMaximo}.`);
-    }
-    return this.erros.length === 0;
-  }
 }
+

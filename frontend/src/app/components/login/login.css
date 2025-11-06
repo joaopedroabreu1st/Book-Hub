@@ -1,0 +1,94 @@
+/* Estilos para o componente de login */
+.login-page-container {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 40px;
+  margin-top: 100px;
+}
+
+.test-credentials {
+  padding: 20px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  background-color: #f9f9f9;
+}
+
+.test-credentials h3 {
+  margin-top: 0;
+}
+
+.test-credentials ul {
+  padding-left: 20px;
+  list-style: none;
+}
+
+.login-container {
+  width: 300px;
+  margin: 0;
+  padding: 20px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+}
+
+.register-container {
+  width: 400px;
+  margin: 0;
+  padding: 20px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+}
+
+.form-group {
+  margin-bottom: 15px;
+}
+
+label {
+  display: block;
+  margin-bottom: 5px;
+}
+
+input {
+  width: 100%;
+  padding: 8px;
+  box-sizing: border-box;
+}
+
+button {
+  width: 100%;
+  padding: 10px;
+  background-color: #007bff;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+/* Estilos para a seleção de perfil */
+.role-selection {
+  border: 1px solid #ddd;
+  padding: 15px;
+  border-radius: 5px;
+  background-color: #f9f9f9;
+}
+
+.role-options {
+  display: flex;
+  justify-content: space-around;
+  margin-top: 10px;
+}
+
+.role-option {
+  display: flex;
+  align-items: center;
+}
+
+.role-option label {
+  margin-left: 8px;
+  font-weight: bold;
+}
+
+.role-radio {
+  width: 20px;
+  height: 20px;
+}
